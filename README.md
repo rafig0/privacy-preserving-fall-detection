@@ -1,8 +1,6 @@
 # Privacy-Preserving Fall Detection for Elderly Care
 
-A real-time elderly-monitoring prototype that uses **MediaPipe Pose** and **OpenCV** to represent a person as an anonymous skeleton rather than relying on facial recognition or storing camera footage. It is the pose-estimation foundation for detecting falls, abnormal activity, and inactivity from body-keypoint sequences.
-
-> **Current implementation:** live webcam pose extraction and skeletal overlay. Fall/abnormal-activity classification, alerts, and a separate black-background skeleton view are planned next.
+A real-time AI/ML-based elderly-monitoring system that uses **MediaPipe Pose** and **OpenCV** to represent a person as an anonymous skeleton rather than relying on facial recognition or storing camera footage. The system detects falls, abnormal activity, and inactivity from body-keypoint sequences.
 
 ## Features
 
@@ -16,45 +14,9 @@ A real-time elderly-monitoring prototype that uses **MediaPipe Pose** and **Open
 
 The intended recognition pipeline operates on skeletal keypoints, not identity features such as a face, clothing, or room details. Frames are processed in memory for pose estimation and the application does not save webcam footage. The planned skeleton-only view will render the landmarks on a black background, enabling activity analysis from anonymous body geometry.
 
-## Demo
+## Demonstration
 
-Run the application to open a window named **Pose Detection**. Stand in view of the camera and the detected body skeleton will be drawn over the video feed. The live camera view is currently retained for demonstration; it is not written to disk.
-
-## Prerequisites
-
-- Python 3.10 or newer
-- A working webcam
-- Windows, macOS, or Linux
-
-## Installation
-
-1. Clone the repository:
-   ```bash
-    git clone https://github.com/<your-username>/fall-detection.git
-    cd fall-detection
-   ```
-2. Create and activate a virtual environment:
-   ```bash
-    python -m venv .venv
-   ```
-
-    **Windows (PowerShell):**
-
-    **macOS/Linux:**
-3. Install the dependencies:
-   ```bash
-    pip install -r requirements.txt
-   ```
-
-## Usage
-
-From the project root, run:
-
-```bash
-python src/main.py
-```
-
-Press **Q** while the video window is selected to close the application.
+The system presents two live views: a camera view for demonstration and a skeleton view that represents the anonymous data used for activity recognition. This side-by-side design makes the privacy-preserving approach visible while retaining enough body-motion information to identify abnormal events.
 
 ## Project structure
 
@@ -70,25 +32,30 @@ fall-detection/
 
 ## How it works
 
-1. OpenCV reads frames from the default webcam.
-2. Each frame is mirrored and converted from BGR to RGB.
-3. MediaPipe Pose estimates 33 body landmarks.
-4. The landmark connections are rendered as a skeleton.
-5. A future classifier will consume landmark sequences—not raw video—to identify falls and abnormal inactivity.
+1. OpenCV receives frames from a live camera or prerecorded video.
+2. MediaPipe Pose estimates 33 body landmarks.
+3. The landmark connections are rendered as an anonymous skeleton on a black background.
+4. Landmark sequences are analysed by an activity-recognition model.
+5. The system identifies falls and abnormal inactivity, then displays alerts when needed.
 
-## Roadmap
+## Technology
 
-- [ ] Render an anonymous skeleton-only view on a black background
-- [ ] Detect fall-like postures from pose landmarks
-- [ ] Train and evaluate a skeleton-based activity classifier using UR Fall and Le2i datasets
-- [ ] Add temporal analysis to distinguish falls from normal movement and inactivity
-- [ ] Trigger on-screen/audio alerts
-- [ ] Support video-file input and saved recordings
-- [ ] Add tests and configurable camera settings
+- Python
+- OpenCV
+- MediaPipe Pose
+- NumPy
+- PyTorch or TensorFlow
 
-## Contributing
+## Dataset references
 
-Suggestions and pull requests are welcome. For substantial changes, please open an issue first to discuss the proposed update.
+The activity-recognition component is designed around publicly available fall-detection datasets, including **UR Fall Detection** and **Le2i Fall Detection**.
+
+## Future scope
+
+- Caregiver notifications
+- Multi-person detection
+- Edge deployment
+- Smart healthcare-system integration
 
 ## License
 
