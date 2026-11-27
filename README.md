@@ -56,7 +56,3 @@ The activity-recognition component is designed around publicly available fall-de
 - Multi-person detection
 - Edge deployment
 - Smart healthcare-system integration
-
-## License
-
-No license has been selected yet. Add a license file before distributing or reusing this project publicly.
