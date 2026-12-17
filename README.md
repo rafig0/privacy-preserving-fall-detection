@@ -13,10 +13,10 @@ A real-time pose pipeline built on one rule: **the camera image stays inside the
 | Skeleton-only display on a black canvas (camera image hidden by default) | Implemented | `render_skeleton`, `src/main.py` |
 | Throughput measurement (FPS, median / p95 pose latency) | Implemented | `Throughput`, printed on exit |
 | Automated privacy audit with a negative control | Implemented | `tests/verify_privacy.py` |
-| Rule-based fall heuristic | Planned (M2) | |
-| Evaluation on UR Fall + Le2i | Planned (M3) | |
-| Learned temporal model and privacy-accuracy comparison | Planned (M4) | |
-| Edge deployment and caregiver alerts | Planned (M5) | |
+| Rule-based fall heuristic | Planned  | |
+| Evaluation on UR Fall + Le2i | Planned  | |
+| Learned temporal model and privacy-accuracy comparison | Planned  | |
+| Edge deployment and caregiver alerts | Planned  | |
 
 ## Privacy properties and scope
 
